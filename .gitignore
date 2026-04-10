@@ -1,0 +1,95 @@
+# =========================
+# 🔹 Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+vitalsign_env/
+.venv/
+
+# Python build
+build/
+dist/
+*.egg-info/
+
+# =========================
+# 🔹 IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# 🔹 OS
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🔹 Logs
+# =========================
+*.log
+
+# =========================
+# 🔹 Environment variables
+# =========================
+.env
+.env.*
+
+# =========================
+# 🔹 YOLO / AI / Model files
+# =========================
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.weights
+
+# =========================
+# 🔹 Dataset / Images / Videos
+# =========================
+datasets/
+data/
+images/
+videos/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+
+# =========================
+# 🔹 Output / Result
+# =========================
+runs/
+output/
+results/
+detect/
+
+# =========================
+# 🔹 Temporary files
+# =========================
+*.tmp
+*.temp
+
+# =========================
+# 🔹 Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# 🔹 Database
+# =========================
+*.db
+*.sqlite3
+
+# =========================
+# 🔹 Misc
+# =========================
+*.zip
+*.tar.gz

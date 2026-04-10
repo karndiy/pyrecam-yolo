@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KarnDIY - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .hero-section { background-color: #1a252f; color: white; padding: 100px 0; }
+        .section-title { text-align: center; margin: 50px 0; position: relative; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background-color: #3498db; margin: 15px auto 0; }
+        .skill-card { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; margin-bottom: 30px; }
+        .skill-card:hover { transform: translateY(-8px); }
+        .skill-icon { font-size: 3rem; color: #3498db; margin-bottom: 20px; }
+        footer { background-color: #1a252f; color: white; padding: 40px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#"><i class="fas fa-tools me-2"></i>KarnDIY</a>
+    </div>
+</nav>
+
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 id="user-name">Loading...</h1>
+        <h2 id="user-title" class="text-white-50 fw-light"></h2>
+        <p id="user-about" class="lead mt-4 text-white-50 mx-auto" style="max-width: 800px;"></p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="section-title"><h2>ความสามารถของผม</h2></div>
+    <div id="skills-container" class="row text-center">
+        </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card skill-card p-4 text-center">
+                <h3>ทักษะเพิ่มเติม</h3>
+                <div id="other-skills-container" class="mt-3">
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center">
+    <div class="container">
+        <p>© 2026 KarnDIY | Data driven by JSON</p>
+    </div>
+</footer>
+
+<script>
+    // ดึงข้อมูลจาก data.json
+    fetch('data.json')
+        .then(response => {
+            if (!response.ok) throw new Error("ไม่สามารถโหลดไฟล์ data.json ได้");
+            return response.json();
+        })
+        .then(data => {
+            // 1. ใส่ข้อมูล Profile
+            document.getElementById('user-name').innerText = data.profile.name;
+            document.getElementById('user-title').innerText = data.profile.title;
+            document.getElementById('user-about').innerText = data.profile.about;
+
+            // 2. Render Skills หลัก
+            const skillsContainer = document.getElementById('skills-container');
+            skillsContainer.innerHTML = ''; // ล้างค่าเดิมก่อน
+            data.skills.forEach(skill => {
+                const tagsHTML = skill.tags.map(tag => `✅ ${tag}`).join(' | ');
+                skillsContainer.innerHTML += `
+                    <div class="col-md-4 mb-4">
+                        <div class="card skill-card p-4 h-100 border-0 shadow-sm">
+                            <i class="${skill.icon} skill-icon mb-3" style="font-size: 2.5rem; color: #3498db;"></i>
+                            <h4 class="fw-bold">${skill.category}</h4>
+                            <p class="text-muted small">${skill.description}</p>
+                            <div class="progress mb-3" style="height: 10px; border-radius: 5px;">
+                                <div class="progress-bar ${skill.color}" style="width: ${skill.percent}%">${skill.percent}%</div>
+                            </div>
+                            <p class="text-start text-muted" style="font-size: 0.85rem;">${tagsHTML}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 3. Render Featured Projects (ส่วนที่เพิ่มมาใหม่)
+            // สร้าง Section ใหม่ใน HTML ถ้ายังไม่มี โดยการแทรกก่อนส่วน "ทักษะอื่นๆ"
+            const otherSkillsCard = document.querySelector('.row.mt-5');
+            const projectsSection = document.createElement('div');
+            projectsSection.className = 'row mt-4';
+            projectsSection.innerHTML = '<div class="section-title"><h2>ผลงานที่โดดเด่น</h2></div>';
+            
+            const projectsGrid = document.createElement('div');
+            projectsGrid.className = 'row text-center';
+            
+            data.featured_projects.forEach(project => {
+                projectsGrid.innerHTML += `
+                    <div class="col-md-4 mb-3">
+                        <div class="card p-3 border-0 shadow-sm h-100" style="background: #ffffff; border-left: 5px solid #3498db !important;">
+                            <h5 class="fw-bold mb-1">${project.name}</h5>
+                            <span class="badge bg-light text-dark mb-2">${project.platform}</span>
+                            <p class="text-muted small mb-0">${project.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            projectsSection.appendChild(projectsGrid);
+            otherSkillsCard.parentNode.insertBefore(projectsSection, otherSkillsCard);
+
+            // 4. Render ทักษะอื่นๆ (Other Skills Tags)
+            const otherContainer = document.getElementById('other-skills-container');
+            otherContainer.innerHTML = '';
+            data.other_skills.forEach(skill => {
+                otherContainer.innerHTML += `<span class="badge bg-secondary m-1 fs-6 px-3 py-2 fw-normal">${skill}</span>`;
+            });
+        })
+        .catch(error => {
+            console.error('Error loading JSON:', error);
+            document.getElementById('user-name').innerText = "Error Loading Data";
+        });
+</script>
+
+</body>
+</html>
