@@ -34,7 +34,7 @@ class VitalSignMonitorApp:
 
         # Calibration
         self.KNOWN_MONITOR_WIDTH_CM = 35.0
-        self.FOCAL_LENGTH_PX = 1000  
+        self.FOCAL_LENGTH_PX = 800  
 
         # 🧠 โหลดโมเดล YOLOv8n
         self.model = YOLO('yolov8n.pt') 
